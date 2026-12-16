@@ -9,3 +9,4 @@ env/
 Thumbs.db
 *.egg-info/
 .streamlit/secrets.toml
+data/raw/
