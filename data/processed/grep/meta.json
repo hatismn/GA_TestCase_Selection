@@ -1,0 +1,32 @@
+{
+  "program": "grep",
+  "benchmark_suite": "SIR (Software-artifact Infrastructure Repository)",
+  "source_repository": "https://github.com/AntonioTrovato/SelectQA",
+  "source_urls": {
+    "costs.txt": "https://raw.githubusercontent.com/AntonioTrovato/SelectQA/main/MATLAB/grep_costs.txt",
+    "coverage.txt": "https://raw.githubusercontent.com/AntonioTrovato/SelectQA/main/MATLAB/grep_coverage.txt",
+    "fault-matrix.txt": "https://raw.githubusercontent.com/AntonioTrovato/SelectQA/main/SIR_Programs/grep/fault-matrix.txt"
+  },
+  "raw_counts": {
+    "costs": 806,
+    "coverage": 805,
+    "fault_matrix": 809,
+    "aligned": 805,
+    "raw_fault_columns": 5
+  },
+  "cleaning_log": {
+    "dropped_zero_cost_indices": [
+      1
+    ],
+    "dropped_zero_cost_count": 1,
+    "detectable_fault_columns_0based": [
+      0,
+      2
+    ]
+  },
+  "n_tests": 804,
+  "n_statements": 2185,
+  "n_faults": 2,
+  "total_cost": 238248942.0,
+  "cost_unit": "gcov executed statement/block count (hardware-independent execution time proxy per Yoo & Harman)"
+}

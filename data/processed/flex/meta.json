@@ -1,0 +1,31 @@
+{
+  "program": "flex",
+  "benchmark_suite": "SIR (Software-artifact Infrastructure Repository)",
+  "source_repository": "https://github.com/AntonioTrovato/SelectQA",
+  "source_urls": {
+    "costs.txt": "https://raw.githubusercontent.com/AntonioTrovato/SelectQA/main/MATLAB/flex_costs.txt",
+    "coverage.txt": "https://raw.githubusercontent.com/AntonioTrovato/SelectQA/main/MATLAB/flex_coverage.txt",
+    "fault-matrix.txt": "https://raw.githubusercontent.com/AntonioTrovato/SelectQA/main/SIR_Programs/flex/fault-matrix.txt"
+  },
+  "raw_counts": {
+    "costs": 567,
+    "coverage": 567,
+    "fault_matrix": 567,
+    "aligned": 567,
+    "raw_fault_columns": 5
+  },
+  "cleaning_log": {
+    "dropped_zero_cost_indices": [],
+    "dropped_zero_cost_count": 0,
+    "detectable_fault_columns_0based": [
+      1,
+      2,
+      3
+    ]
+  },
+  "n_tests": 567,
+  "n_statements": 3397,
+  "n_faults": 3,
+  "total_cost": 210649552.0,
+  "cost_unit": "gcov executed statement/block count (hardware-independent execution time proxy per Yoo & Harman)"
+}

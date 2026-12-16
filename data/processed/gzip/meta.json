@@ -1,0 +1,33 @@
+{
+  "program": "gzip",
+  "benchmark_suite": "SIR (Software-artifact Infrastructure Repository)",
+  "source_repository": "https://github.com/AntonioTrovato/SelectQA",
+  "source_urls": {
+    "costs.txt": "https://raw.githubusercontent.com/AntonioTrovato/SelectQA/main/MATLAB/gzip_costs.txt",
+    "coverage.txt": "https://raw.githubusercontent.com/AntonioTrovato/SelectQA/main/MATLAB/gzip_coverage.txt",
+    "fault-matrix.txt": "https://raw.githubusercontent.com/AntonioTrovato/SelectQA/main/SIR_Programs/gzip/fault-matrix.txt"
+  },
+  "raw_counts": {
+    "costs": 214,
+    "coverage": 211,
+    "fault_matrix": 214,
+    "aligned": 211,
+    "raw_fault_columns": 5
+  },
+  "cleaning_log": {
+    "dropped_zero_cost_indices": [
+      37,
+      41,
+      42
+    ],
+    "dropped_zero_cost_count": 3,
+    "detectable_fault_columns_0based": [
+      0
+    ]
+  },
+  "n_tests": 208,
+  "n_statements": 1125,
+  "n_faults": 1,
+  "total_cost": 342809106.0,
+  "cost_unit": "gcov executed statement/block count (hardware-independent execution time proxy per Yoo & Harman)"
+}
