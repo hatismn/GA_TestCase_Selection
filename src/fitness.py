@@ -8,6 +8,9 @@ Follows Yoo & Harman (2012):
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import reduce
+from itertools import compress
+from operator import or_
 from typing import Sequence, Tuple
 
 from src.data_loader import BenchmarkDataset
@@ -35,15 +38,8 @@ def evaluate_fitness_tuple(
     w_fault: float,
 ) -> Tuple[float]:
     """Compute scalar DEAP fitness tuple (Fitness(X),) using exact Set Union."""
-    u_mask = 0
-    f_mask = 0
-    cov_masks = dataset.cov_masks
-    fault_masks = dataset.fault_masks
-
-    for idx, gene in enumerate(individual):
-        if gene:
-            u_mask |= cov_masks[idx]
-            f_mask |= fault_masks[idx]
+    u_mask = reduce(or_, compress(dataset.cov_masks, individual), 0)
+    f_mask = reduce(or_, compress(dataset.fault_masks, individual), 0)
 
     cov_rate = (
         u_mask.bit_count() / dataset.n_statements if dataset.n_statements > 0 else 0.0
