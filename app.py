@@ -72,14 +72,15 @@ def main() -> None:
         w_fault = round(1.0 - w_cov, 4)
         st.caption(f"Trọng số phát hiện lỗi: w2 = {w_fault:.2f}")
 
-        with st.expander("Tham số thuật toán (Nâng cao)", expanded=False):
-            pop_size = st.slider("Kích thước quần thể (N_pop)", 20, 200, 100, step=10)
-            n_gen = st.slider("Số thế hệ (N_gen)", 20, 200, 100, step=10)
-            cx_prob = st.slider("Xác suất lai ghép (P_c)", 0.1, 1.0, 0.80, step=0.05)
-            mut_prob = st.slider("Xác suất đột biến (P_m)", 0.05, 0.8, 0.20, step=0.05)
-            tournament_k = st.slider("Tournament size (k)", 2, 7, 3, step=1)
-            elitism_size = st.slider("HallOfFame (Elitism)", 1, 5, 2, step=1)
-            seed = st.number_input("Random Seed", min_value=0, max_value=9999, value=0, step=1)
+        st.divider()
+        st.subheader("Tham số Giải thuật Di truyền")
+        pop_size = st.slider("Kích thước quần thể (N_pop)", 20, 200, 100, step=10)
+        n_gen = st.slider("Số thế hệ (N_gen)", 20, 200, 100, step=10)
+        cx_prob = st.slider("Xác suất lai ghép (P_c)", 0.1, 1.0, 0.80, step=0.05)
+        mut_prob = st.slider("Xác suất đột biến (P_m)", 0.05, 0.8, 0.20, step=0.05)
+        tournament_k = st.slider("Tournament size (k)", 2, 7, 3, step=1)
+        elitism_size = st.slider("HallOfFame (Elitism)", 1, 5, 2, step=1)
+        seed = st.number_input("Random Seed", min_value=0, max_value=9999, value=0, step=1)
 
         run_btn = st.button("Chạy tối ưu hóa", type="primary", use_container_width=True)
 
