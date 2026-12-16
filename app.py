@@ -40,46 +40,49 @@ def main() -> None:
     st.caption("Mô hình DEAP 1.4.3 với Toán tử sửa nghiệm trên bộ benchmark SIR")
 
     with st.sidebar:
-        st.header("Cấu hình")
+        st.header("Cấu hình thực nghiệm")
         program = st.selectbox(
-            "Chương trình benchmark (SIR)",
+            "Bộ dữ liệu benchmark (SIR)",
             options=list(SIR_PROGRAMS),
             index=0,
+            help="4 chương trình C kinh điển từ Software-artifact Infrastructure Repository (SIR).",
         )
         dataset = get_dataset(program)
 
-        st.caption(
-            f"N = {dataset.n_tests} test cases · "
-            f"|U| = {dataset.n_statements:,} câu lệnh · "
-            f"|F| = {dataset.n_faults} lỗi · "
-            f"T_total = {dataset.total_cost:,.0f}"
+        st.markdown(
+            f"**Thông tin `{program}`:**  \n"
+            f"- Số ca kiểm thử ($N$): `{dataset.n_tests}`  \n"
+            f"- Tổng câu lệnh phủ ($|U_{{total}}|$): `{dataset.n_statements:,}`  \n"
+            f"- Tổng lỗi lịch sử ($|F_{{total}}|$): `{dataset.n_faults}`  \n"
+            f"- Tổng chi phí gốc ($T_{{total}}$): `{dataset.total_cost:,.0f}`"
         )
 
+        st.divider()
         budget_pct = st.slider(
-            "Ngân sách thời gian T_max (%)",
+            "Ngân sách thời gian T_max (% tổng thời gian gốc)",
             min_value=5,
             max_value=90,
             value=20,
             step=5,
         )
         w_cov = st.slider(
-            "Trọng số độ phủ mã nguồn (w1)",
+            "Trọng số độ phủ mã nguồn (w₁)",
             min_value=0.0,
             max_value=1.0,
             value=0.70,
             step=0.05,
         )
         w_fault = round(1.0 - w_cov, 4)
-        st.caption(f"Trọng số phát hiện lỗi: w2 = {w_fault:.2f}")
+        st.info(f"Trọng số phát hiện lỗi tự động: **w₂ = 1 - w₁ = {w_fault:.2f}**")
 
         st.divider()
-        st.subheader("Tham số Giải thuật Di truyền")
+        st.subheader("Tham số Giải thuật Di truyền (GA)")
         pop_size = st.slider("Kích thước quần thể (N_pop)", 20, 200, 100, step=10)
         n_gen = st.slider("Số thế hệ (N_gen)", 20, 200, 100, step=10)
         cx_prob = st.slider("Xác suất lai ghép (P_c)", 0.1, 1.0, 0.80, step=0.05)
         mut_prob = st.slider("Xác suất đột biến (P_m)", 0.05, 0.8, 0.20, step=0.05)
         tournament_k = st.slider("Tournament size (k)", 2, 7, 3, step=1)
-        elitism_size = st.slider("HallOfFame (Elitism)", 1, 5, 2, step=1)
+        elitism_size = st.slider("Số cá thể tinh hoa — HallOfFame", 1, 5, 2, step=1)
         seed = st.number_input("Random Seed", min_value=0, max_value=9999, value=0, step=1)
 
         run_btn = st.button("Chạy tối ưu hóa", type="primary", use_container_width=True)
